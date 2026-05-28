@@ -5,7 +5,7 @@ if ($logged == false) {
     header("Location: login.php");
     exit;
 } else {
-    $user = $_SESSION["user"];
+    $user = $_SESSION["user"] ?? "";
     $acess_nivel = $_SESSION['acess_nivel'];
 }
 
@@ -16,6 +16,7 @@ if ($logged == false) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tela principal</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
    <h1>Bem vindo <?= $user ?></h1> 
@@ -23,7 +24,7 @@ if ($logged == false) {
    <?php if ($acess_nivel == "comum") : ?>
         <div>
             <p>Acesso para abertura de chamado</p> 
-            <a href='#'>Entrar</a>
+            <a href='form_page.php'>Abrir chamado</a>
             <br>
             <a href='logout.php'>Sair</a>
         </div>
