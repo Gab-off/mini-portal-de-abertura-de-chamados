@@ -1,0 +1,45 @@
+<?php
+session_start();
+$logged = $_SESSION["logged"] ?? false;
+if ($logged == false) {
+    header("Location: login.php");
+    exit;
+} else {
+    $user = $_SESSION["user"];
+    $acess_nivel = $_SESSION['acess_nivel'];
+}
+
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela principal</title>
+</head>
+<body>
+   <h1>Bem vindo <?= $user ?></h1> 
+   <a href='logout.php'>Sair</a>
+   <?php if ($acess_nivel == "comum") : ?>
+        <div>
+            <p>Acesso para abertura de chamado</p> 
+            <a href='#'>Entrar</a>
+            <br>
+            <a href='logout.php'>Sair</a>
+        </div>
+     <?php elseif ($acess_nivel == "admin") : ?>
+        <div>
+            <p>Acesso para abertura de chamados</p> 
+            <a href='#'>Entrar</a>
+        </div>
+    
+        <div>
+            <p>Acesso para visualização de chamados abertos</P>
+            <a href='#'>Entrar</a>
+        </div>
+    
+    <?php endif; ?>
+
+
+</body>
+</html>
