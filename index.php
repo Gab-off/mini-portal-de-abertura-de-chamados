@@ -24,7 +24,7 @@ if ($logged == false) {
    <?php if ($acess_nivel == "comum") : ?>
         <div>
             <p>Acesso para abertura de chamado</p> 
-            <a href='form_page.php'>Abrir chamado</a>
+            <a href='open_task_form.php'>Abrir chamado</a>
             <br>
             <a href='logout.php'>Sair</a>
         </div>
