@@ -9,10 +9,6 @@ if ($_SESSION["logged"] == false) {
     exit();
 }
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    var_dump($_POST);
-}
-
 /**
  * Variáveis para armazenar os dados de prioridade e tipo de problema
  * @var array $priority - Dados da prioridade do chamado
@@ -37,7 +33,7 @@ $problem_type_data = $problem_type;
     <div class="task-form-container">
 
     <!-- TODO: validar os campos do formulário -->
-    <form action="" method="POST">
+    <form action="opened_task_save.php" method="POST">
         <!--TODO: Criar os campos que faltam na abertura de um chamado-->
        <label for="title">Título do chamado</label>
        <input type="text" id="title" name="title">
@@ -63,6 +59,7 @@ $problem_type_data = $problem_type;
        </section>
 
         <input id="open-task" type="submit" value="Abrir chamado">
+        <a href="index.php">Voltar</a>
     </form>
     </div>
 </body>

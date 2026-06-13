@@ -26,17 +26,16 @@ if ($logged == false) {
             <p>Acesso para abertura de chamado</p> 
             <a href='open_task_form.php'>Abrir chamado</a>
             <br>
-            <a href='logout.php'>Sair</a>
         </div>
      <?php elseif ($acess_nivel == "admin") : ?>
         <div>
             <p>Acesso para abertura de chamados</p> 
-            <a href='#'>Entrar</a>
+            <a href='open_task_form.php'>Abrir chamado</a>
         </div>
     
         <div>
             <p>Acesso para visualização de chamados abertos</P>
-            <a href='#'>Entrar</a>
+            <a href='task_visualizer.php'>Visualizar</a>
         </div>
     
     <?php endif; ?>
